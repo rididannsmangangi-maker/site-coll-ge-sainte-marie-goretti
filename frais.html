@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frais — Collège Sainte-Marie-Goretti</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Accordéon frais */
+.accordion {background:var(--primary);color:white;cursor:pointer;padding:12px 16px;border:none;text-align:left;outline:none;font-size:16px;border-radius:8px;margin-bottom:6px;transition:0.2s;}
+.accordion:hover{background:var(--btn-hover);}
+.panel-accordion{padding:0 12px;display:none;background:#f0f8ff;border-radius:0 0 8px 8px;margin-bottom:12px;}
+.panel-accordion div{padding:10px 0;border-bottom:1px dashed #ccc;}
+</style>
+</head>
+<body>
+<header>
+<h1>Collège Sainte-Marie-Goretti</h1>
+<p>Frais scolaires</p>
+</header>
+
+<div class="wrap">
+<main class="panel">
+
+<h2>Frais</h2>
+
+<button class="accordion">Frais scolaires</button>
+<div class="panel-accordion" id="schoolFees">
+  <!-- Contenu généré par JS -->
+</div>
+
+<button class="accordion">Frais accessoires</button>
+<div class="panel-accordion" id="accessoryFees">
+  <!-- Contenu généré par JS -->
+</div>
+
+<button class="accordion">Informations bancaires</button>
+<div class="panel-accordion" id="bankInfo">
+  <label>Banque / Compte 1</label><input placeholder="Numéro 1">
+  <label>Banque / Compte 2</label><input placeholder="Numéro 2">
+  <label>Banque / Compte 3</label><input placeholder="Numéro 3">
+</div>
+
+</main>
+</div>
+<footer>Collège Sainte-Marie-Goretti · Prototype interactif</footer>
+
+<div id="iaBubble" title="IA Collège">IA</div>
+<div id="chatBox">
+<div class="chat-head">Assistant IA</div>
+<div class="chat-body" id="chatBody"></div>
+<div class="chat-input">
+<input id="chatInput" placeholder="Posez une question">
+<button class="btn" id="chatSend">Envoyer</button>
+</div>
+</div>
+
+<script src="script.js"></script>
+<script>
+// Définition des frais
+let schoolFeesData = [
+  {level:"7ème & 2ème Humanités", amount:370},
+  {level:"3ème Humanités", amount:420},
+  {level:"4ème à 6ème Humanités", amount:480}
+];
+let accessoryFeesData = [
+  {title:"Uniforme", amount:69},
+  {title:"Kit scolaire", amount:43},
+];
+
+// Génération contenu accordéons
+const schoolFeesDiv = document.getElementById('schoolFees');
+schoolFeesData.forEach(f => {
+  let d = document.createElement('div');
+  d.textContent = `${f.level} : $${f.amount}`;
+  schoolFeesDiv.appendChild(d);
+});
+
+const accessoryFeesDiv = document.getElementById('accessoryFees');
+accessoryFeesData.forEach(f => {
+  let d = document.createElement('div');
+  d.textContent = `${f.title} : $${f.amount}`;
+  accessoryFeesDiv.appendChild(d);
+});
+
+// Accordéon interaction
+let acc = document.getElementsByClassName("accordion");
+for(let i=0;i<acc.length;i++){
+  acc[i].addEventListener("click", function(){
+    this.classList.toggle("active");
+    let panel = this.nextElementSibling;
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+  });
+}
+</script>
+</body>
+</html>

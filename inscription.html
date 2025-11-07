@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription — Collège Sainte-Marie-Goretti</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Collège Sainte-Marie-Goretti</h1>
+<p>Espace Inscription</p>
+</header>
+<div class="wrap">
+<main class="panel">
+<section>
+<form id="regForm">
+<fieldset>
+<legend>Informations élève</legend>
+<div class="two">
+<div><label>Nom</label><input name="nom" required></div>
+<div><label>Post-nom</label><input name="postnom"></div>
+</div>
+<div class="two">
+<div><label>Prénom(s)</label><input name="prenoms" required></div>
+<div><label>Date de naissance</label><input type="date" name="dob"></div>
+</div>
+<div class="two">
+<div><label>Sexe</label><select name="sexe"><option>F</option><option>M</option><option>Autre</option></select></div>
+<div><label>Classe</label><input name="classe" placeholder="6ème A"></div>
+</div>
+<div class="two">
+<div><label>Langue parlée à la maison</label><input name="langue"></div>
+<div><label>Moyen de transport</label><input name="transport"></div>
+</div>
+<label>Adresse / Localisation</label><input name="adresse">
+</fieldset>
+<fieldset>
+<legend>Contacts parents</legend>
+<div class="two">
+<div><label>Nom parent / tuteur</label><input name="parent_nom"></div>
+<div><label>Téléphone parent</label><input type="tel" name="parent_tel"></div>
+</div>
+<label>Email parent</label><input type="email" name="parent_email">
+</fieldset>
+<div style="display:flex;gap:10px;align-items:center">
+<button class="btn" type="submit">Enregistrer</button>
+<div id="regStatus" class="small"></div>
+</div>
+</form>
+<hr>
+<h3>Élèves enregistrés</h3>
+<div id="studentsPanel"></div>
+</section>
+</main>
+</div>
+<footer>Collège Sainte-Marie-Goretti · Prototype interactif</footer>
+
+<div id="iaBubble" title="IA Collège">IA</div>
+<div id="chatBox">
+<div class="chat-head">Assistant IA</div>
+<div class="chat-body" id="chatBody"></div>
+<div class="chat-input">
+<input id="chatInput" placeholder="Posez une question">
+<button class="btn" id="chatSend">Envoyer</button>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liste des élèves - Collège Sainte-Marie-Goretti</title>
+<style>
+:root{
+  --primary:#4da6ff; --accent:#88cfff; --bg:#f0f8ff; --card:#fff; --text:#0b2540; --muted:#555;
+  --btn:#1976d2; --btn-hover:#145ea8; font-family:'Segoe UI',Roboto,Arial,sans-serif;
+}
+body{background:var(--bg);margin:0;padding:0;color:var(--text);}
+header{padding:28px 18px;text-align:center;color:var(--text);}
+header h1{font-size:clamp(22px,3vw,36px);}
+header p{opacity:0.8;margin-top:6px;}
+main.panel{max-width:900px;margin:0 auto;padding:18px;background:white;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 6px 12px rgba(0,0,0,0.1);}
+small{color:var(--muted);}
+.btn{background:var(--btn);color:white;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;transition:0.2s;}
+.btn:hover{background:var(--btn-hover);}
+label{display:block;margin-bottom:6px;}
+select,input{padding:8px 10px;border-radius:8px;border:1px solid #ccc;width:100%;margin-bottom:8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Liste des élèves</h1>
+  <p>Collège Sainte-Marie-Goretti - Gestion des élèves en ordre</p>
+</header>
+
+<main class="panel">
+  <!-- Sélecteur pour ajouter un élève en ordre -->
+  <div style="margin-bottom:18px;">
+    <label for="studentSelect">Choisir un élève à marquer en ordre:</label>
+    <select id="studentSelect">
+      <option value="">-- Sélectionner un élève --</option>
+    </select>
+    <button class="btn" id="markInOrder">Marquer en ordre</button>
+  </div>
+
+  <h2>Élèves en ordre</h2>
+  <div id="studentListPanel"></div>
+</main>
+
+<script>
+// Exemple de données stockées
+let students = JSON.parse(localStorage.getItem('csm_students')) || [
+  {id:'SMG001', nom:'Mukeba', postnom:'Joseph', prenoms:'Jean', classe:'6ème A', status:'Non en ordre'},
+  {id:'SMG002', nom:'Kabila', postnom:'Alice', prenoms:'Marie', classe:'5ème B', status:'Non en ordre'},
+  {id:'SMG003', nom:'Tshombe', postnom:'Bernard', prenoms:'Paul', classe:'4ème C', status:'En ordre'}
+];
+
+// --- Fonction pour afficher la liste des élèves en ordre ---
+function renderStudentList() {
+  const panel = document.getElementById('studentListPanel');
+  panel.innerHTML = '';
+  const inOrder = students.filter(s => s.status === 'En ordre');
+  if(inOrder.length === 0){
+    panel.innerHTML = '<p>Aucun élève en ordre pour le moment.</p>';
+    return;
+  }
+  inOrder.forEach(s=>{
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<strong>${s.nom} ${s.postnom || ''} ${s.prenoms || ''}</strong>
+                   <div><small>Classe: ${s.classe || ''}</small></div>
+                   <div><small>ID: ${s.id}</small></div>`;
+    panel.appendChild(d);
+  });
+}
+
+// --- Remplir le select avec les élèves non en ordre ---
+function populateStudentSelect() {
+  const select = document.getElementById('studentSelect');
+  select.innerHTML = '<option value="">-- Sélectionner un élève --</option>';
+  students.forEach(s=>{
+    if(s.status !== 'En ordre'){
+      const opt = document.createElement('option');
+      opt.value = s.id;
+      opt.textContent = `${s.nom} ${s.postnom || ''} ${s.prenoms || ''} — ${s.classe}`;
+      select.appendChild(opt);
+    }
+  });
+}
+
+// --- Bouton pour marquer un élève en ordre ---
+document.getElementById('markInOrder').addEventListener('click', ()=>{
+  const select = document.getElementById('studentSelect');
+  const selectedId = select.value;
+  if(!selectedId) return alert('Veuillez choisir un élève');
+
+  const student = students.find(s => s.id === selectedId);
+  if(student){
+    student.status = 'En ordre';
+    localStorage.setItem('csm_students', JSON.stringify(students));
+    renderStudentList();
+    populateStudentSelect();
+  }
+});
+
+// --- Initialisation ---
+window.onload = function(){
+  renderStudentList();
+  populateStudentSelect();
+};
+</script>
+</body>
+</html>
